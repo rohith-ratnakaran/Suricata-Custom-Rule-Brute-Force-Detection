@@ -11,7 +11,7 @@ Suricata's default rules only showed checksum noise on my SSH and FTP brute forc
 - `wireshark-capture/`: the packet capture I analysed
 - `screenshots/`: terminal screenshots s1 to s7
 - `Suricata-Brute-Force-Detection-Report.md`: full report
-- `Suricata-Brute-Force-Detection-Report.docx` and `.pdf`: the same report as downloadable documents
+- `Suricata-Brute-Force-Detection-Report.pdf`: of the same report as downloadable documents
 
 ## Run it yourself
 ```bash

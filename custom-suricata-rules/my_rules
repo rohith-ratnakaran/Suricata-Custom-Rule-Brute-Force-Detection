@@ -1,1 +1,18 @@
+# SSH Login Detection
+alert tcp any any -> any 22 (msg:"ET SCAN Potential SSH Scan or Login Attempt"; flow:to_server,established; content:"SSH-"; depth:4; classtype:attempted-recon; sid:1000001; rev:1;)
+
+# FTP Login Detection
+alert tcp any any -> any 21 (msg:"ET POLICY FTP Connection and Login Attempt"; flow:to_server,established; content:"USER "; depth:5; classtype:successful-user-auth; sid:1000002; rev:1;)
+
+# Telnet Login Detection
+alert tcp any any -> any 23 (msg:"ET POLICY Telnet Plaintext Login Attempt"; flow:to_server,established; content:"login:"; nocase; classtype:attempted-recon; sid:1000003; rev:1;)
+
+# RDP (Remote Desktop Protocol) Connection Attempt
+alert tcp any any -> any 3389 (msg:"ET POLICY RDP Connection Attempt"; flow:to_server,established; flags:S; threshold:type limit, track by_src, count 5, seconds 60; classtype:attempted-recon; sid:1000004; rev:1;)
+
+# SMB Session Setup Attempt
+alert tcp any any -> any 445 (msg:"ET POLICY SMBv1/SMBv2 Session Setup Attempt"; flow:to_server,established; content:"|00 00 00|"; depth:4; content:"SMB"; distance:4; within:4; classtype:attempted-recon; sid:1000005; rev:1;)
+
+# HTTP Web Login Form Submission
+alert tcp any any -> any [80,443] (msg:"ET WEB_SERVER HTTP POST Login Form Submission"; flow:to_server,established; content:"POST "; depth:5; content:"login" ; nocase; distance:0; classtype:web-application-attack; sid:1000006; rev:1;)
 
